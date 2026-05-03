@@ -1,0 +1,25 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.metric-card {
+    transition: transform 0.2s;
+    border-left: 4px solid #0d6efd;
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+}
+
+.status-badge {
+    background: #fff;
+    border: 1px solid #dee2e6;
+}
+
+.status-online { color: #198754 !important; }
+.status-offline { color: #dc3545 !important; }
+
+canvas {
+    max-height: 300px;
+}

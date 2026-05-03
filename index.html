@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моніторинг Вітрової Електростанції</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-light">
+    <div class="container-fluid py-4">
+        <header class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+            <h1 class="h3 text-primary">Вітрова Електростанція (Варіант 2)</h1>
+            <div class="status-badge px-3 py-2 rounded shadow-sm">
+                Статус сервера: <span id="ws-status" class="text-danger fw-bold">Офлайн</span>
+            </div>
+        </header>
+
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card metric-card shadow-sm text-center">
+                    <div class="card-body">
+                        <h5 class="text-muted">Швидкість вітру</h5>
+                        <h2 id="windSpeed" class="text-info">-- м/с</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card metric-card shadow-sm text-center">
+                    <div class="card-body">
+                        <h5 class="text-muted">Напрямок вітру</h5>
+                        <h2 id="windDirection" class="text-secondary">-- °</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card metric-card shadow-sm text-center">
+                    <div class="card-body">
+                        <h5 class="text-muted">Загальна потужність</h5>
+                        <h2 id="totalPower" class="text-success">-- МВт</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card metric-card shadow-sm text-center">
+                    <div class="card-body">
+                        <h5 class="text-muted">КВВП (Ефективність)</h5>
+                        <h2 id="capacityFactor" class="text-warning">-- %</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-lg-8">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-white"><strong>Швидкість вітру (Історія)</strong></div>
+                    <div class="card-body"><canvas id="windLineChart"></canvas></div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-white"><strong>КВВП (Gauge)</strong></div>
+                    <div class="card-body d-flex align-items-center justify-content-center">
+                        <canvas id="gaugeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-lg-8">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-white"><strong>Потужність по турбінах</strong></div>
+                    <div class="card-body"><canvas id="turbinesBarChart"></canvas></div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-white"><strong>Роза вітрів</strong></div>
+                    <div class="card-body"><canvas id="windRoseChart"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-white"><strong>Історія вимірювань</strong></div>
+            <div class="card-body p-0 table-responsive" style="max-height: 400px; overflow-y: auto;">
+                <table class="table table-striped table-hover mb-0 text-center">
+                    <thead class="table-dark sticky-top">
+                        <tr>
+                            <th>Час</th>
+                            <th>Швидкість вітру (м/с)</th>
+                            <th>Напрямок (°)</th>
+                            <th>Загальна Потуж. (МВт)</th>
+                            <th>КВВП (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="static/app.js"></script>
+</body>
+</html>
